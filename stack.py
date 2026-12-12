@@ -24,6 +24,9 @@ class Stack:
         return x
 
     def peak(self):
+        if self.isEmpty(): 
+            return -1
+        
         return self.arr[self.top - 1]
 
     def isEmpty(self):
@@ -31,9 +34,3 @@ class Stack:
 
     def isFull(self):
         return not self.arr[self.size - 1] is None
-
-p = Stack(10)
-
-p.push(1)
-p.push(2)
-p.push(3)
