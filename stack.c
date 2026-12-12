@@ -5,17 +5,17 @@ typedef struct {
   int size;
   int top;
   int * arr;
-} stack;
+} Stack;
 
-stack * createStack(int size);
-int push(stack * s, int x);
-int pop(stack * s);
-int peak(stack * s);
-bool isEmpty(stack * s);
-bool isFull(stack * s);
+Stack * createStack(int size);
+int push(Stack * s, int x);
+int pop(Stack * s);
+int peak(Stack * s);
+bool isEmpty(Stack * s);
+bool isFull(Stack * s);
 
 int main() {
-  stack * s = createStack(5);
+  Stack * s = createStack(5);
 
   return 0;
 }
@@ -23,8 +23,8 @@ int main() {
 //------------------------------------------------------------------------------
 
 
-stack * createStack(int size) {
-  stack * s = malloc(sizeof(stack));
+Stack * createStack(int size) {
+  Stack * s = malloc(sizeof(Stack));
 
   if (s == NULL) {
     return NULL;
@@ -43,7 +43,7 @@ stack * createStack(int size) {
 }
 
 
-int push(stack * s, int x) {
+int push(Stack * s, int x) {
   if (isFull(s)) {
     return -1;
   }
@@ -55,7 +55,7 @@ int push(stack * s, int x) {
 }
 
 
-int pop(stack * s) {
+int pop(Stack * s) {
   if (isEmpty(s)) {
     return -1;
   }
@@ -67,13 +67,13 @@ int pop(stack * s) {
 }
 
 
-int peak(stack * s) {
+int peak(Stack * s) {
   int x = s->arr[s->top];
 
   return x;
 }
 
-bool isEmpty(stack * s) {
+bool isEmpty(Stack * s) {
   if (s->top == -1) {
     return true;
   }
@@ -81,7 +81,7 @@ bool isEmpty(stack * s) {
   return false;
 }
 
-bool isFull(stack * s) {
+bool isFull(Stack * s) {
   if ((s->top - s->size) >= -1) {
     return true;
   }

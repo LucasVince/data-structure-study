@@ -1,4 +1,4 @@
-class stack:
+class Stack:
     def __init__(self, size):
         self.size = size
         self.arr = [None] * size
@@ -32,7 +32,7 @@ class stack:
     def isFull(self):
         return not self.arr[self.size - 1] is None
 
-p = stack(10)
+p = Stack(10)
 
 p.push(1)
 p.push(2)
