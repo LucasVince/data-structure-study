@@ -9,7 +9,7 @@ class Queue:
         if self.isFull():
             return -1
 
-        if self.head == (self.size - 1):
+        if self.head == (self.size):
             self.rollBack()
 
         self.arr[self.head] = x
@@ -31,7 +31,7 @@ class Queue:
         if self.isEmpty():
             return -1
         
-        return self.arr[self.head - 1]
+        return self.arr[self.tail]
 
     def rollBack(self):
         start = self.tail
@@ -56,4 +56,4 @@ class Queue:
     def isFull(self):
         return (self.tail == 0) and (self.head == self.size)
 
-q = Queue(10)
+q = Queue(5)
